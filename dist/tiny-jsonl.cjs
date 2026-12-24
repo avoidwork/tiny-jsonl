@@ -1,7 +1,7 @@
 /**
  * tiny-jsonl
  *
- * @copyright 2024 Jason Mulligan <jason.mulligan@avoidwork.com>
+ * @copyright 2026 Jason Mulligan <jason.mulligan@avoidwork.com>
  * @license BSD-3-Clause
  * @version 3.0.4
  */
@@ -14,7 +14,7 @@ const STRING_NULL = "null";
 const STRING_COMMA = ",";
 const STRING_OBJECT = "object";
 
-function valid (arg) {
+function valid(arg) {
 	return typeof arg === STRING_OBJECT && arg !== null;
 }
 
@@ -23,12 +23,17 @@ function valid (arg) {
  * @param arg
  * @returns {any}
  */
-function parse (arg) {
+function parse(arg) {
 	if (typeof arg !== STRING_STRING) {
 		throw new TypeError(MSG_INVALID_INPUT);
 	}
 
-	const result = JSON.parse(`[${arg.trim().split(/(?<=})\n/).join(STRING_COMMA)}]`);
+	const result = JSON.parse(
+		`[${arg
+			.trim()
+			.split(/(?<=})\n/)
+			.join(STRING_COMMA)}]`,
+	);
 
 	return result.length > 1 ? result : result[0];
 }
@@ -38,7 +43,7 @@ function parse (arg) {
  * @param arg
  * @returns {string}
  */
-function stringify (arg) {
+function stringify(arg) {
 	if (valid(arg) === false) {
 		throw new TypeError(MSG_INVALID_INPUT);
 	}
@@ -46,7 +51,11 @@ function stringify (arg) {
 	const input = Array.isArray(arg) ? arg : [arg];
 	const rows = input.some(valid);
 
-	return rows ? input.map(i => i === null ? STRING_NULL : valid(i) ? JSON.stringify(i) : i).join(STRING_NEW_LINE) : JSON.stringify(input);
+	return rows
+		? input
+				.map((i) => (i === null ? STRING_NULL : valid(i) ? JSON.stringify(i) : i))
+				.join(STRING_NEW_LINE)
+		: JSON.stringify(input);
 }
 
 exports.parse = parse;
