@@ -34,7 +34,7 @@
     "@rollup/plugin-terser": "^0.4.4",
     "auto-changelog": "^2.4.0",
     "husky": "^9.0.11",
-    "oxfmt": "^0.83.0",
+    "oxfmt": "^0.84.0",
     "oxlint": "^1.98.0",
     "precise": "^5.0.1",
     "rollup": "^4.18.0",
